@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-25",
+  "authorization": "User explicitly requested pushing the previously committed wireframe skill changes.",
+  "scope": "Existing verified skill commits and this follow-up receipt; unrelated working changes excluded.",
+  "repositories": [
+    {
+      "repository": "safethecode/samkill-ui",
+      "configuredOrigin": "https://github.com/safethecode/samkill.git",
+      "originRedirect": "GitHub reported the canonical repository location as safethecode/samkill-ui. Existing local origin configuration was preserved.",
+      "pushedMain": "a599db992ee9f165ced91d3b6e9eaebbda5a01db",
+      "includedImplementation": "3f073a5cf9de8edca5a9f49330b3d15ce0b982b6",
+      "remoteMainMatches": true,
+      "firstAttempt": "Invalid source refspec from a mistyped commit identifier; no remote mutation. Resolved actual HEAD and pushed successfully without force."
+    },
+    {
+      "repository": "safethecode/samkill-ui-spec",
+      "pushedMain": "5efd86dc9c8e567c7bc35e8c7fa7a73b3dbab7a2",
+      "remoteMainMatches": true,
+      "privateBeforePush": true,
+      "exactFetchAndPushOriginVerified": true
+    },
+    {
+      "repository": "safethecode/qwen3.6-35b-a3b-coding-samkill-ui",
+      "pushedMain": "58a4f1ddf8336c5bb22c292182e03245ef7f580c",
+      "remoteMainMatches": true
+    }
+  ],
+  "validation": "Fetched main before pushing; only the expected 2/1/1 commits were ahead. Queried each remote main after successful non-force pushes. Existing 108 renderer and 6 context/contract test results remain applicable; no skill implementation changed during push.",
+  "followUp": "This receipt is committed and pushed separately. Its own remote equality is checked after that push. Earlier no-push statements remain historical records of the state before authorization."
+}
