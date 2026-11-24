@@ -1,6 +1,6 @@
 ---
 name: samkill-ui
-description: "samkill-ui를 직접 호출하거나 개별 스킬을 고르지 않고 레퍼런스 조사, UI 설계·구현, 한국어 제품 문구, 온보딩, 검수를 진행할 때 사용한다."
+description: "samkill-ui를 직접 호출하거나 개별 스킬을 고르지 않고 레퍼런스 조사, UI·와이어프레임 설계, 구현, 한국어 제품 문구, 온보딩, 검수를 진행할 때 사용한다."
 ---
 
 # Samkill UI
@@ -23,6 +23,8 @@ description: "samkill-ui를 직접 호출하거나 개별 스킬을 고르지 �
 2. **분해 / samkill-reference-decompose**: 확보한 원본을 요소·관계·조립 계약으로 정리한다. 기존 분석은 현재 화면과 요구에 맞는지 확인하고 빠진 부분만 보완한다.
 3. **설계와 구현 / samkill-reference-to-ui**: 앞 단계의 이미지·출처와 분해 결과를 입력으로 받아 제품에 적용한다. 레이아웃·토큰·코드를 먼저 정한 뒤 레퍼런스로 정당화하지 않는다.
 4. **비교와 검증 / samkill-reference-review**: 핵심 화면을 원본과 비교하고 수정한 뒤 의존 화면으로 확장한다. 최종 결과도 검증한다.
+
+웹·앱 와이어프레임도 이 순서로 설계하며 [내용이 보이는 와이어프레임](../samkill-reference-to-ui/references/wireframes.md)을 설계·리뷰 양쪽에 적용한다. 도식 요청에는 실제 그림과 정적 렌더 판독이 포함된다. PDF 화면설계서의 문서 조립은 별도 스킬의 범위로 유지한다.
 
 재사용은 앞 단계의 결과를 확인하는 방식이지 순서를 뒤집는 예외가 아니다. 검색만 요청하면 조사에서, 분석만 요청하면 분해에서 끝낸다. 문구만 수정하거나 기존 계약 안에서 국소 수정하는 작업에는 새 조사를 강제하지 않으며 재사용하는 기준과 수정 범위를 남긴다.
 
@@ -59,7 +61,7 @@ UI 구현의 적용 확인은 아래 산출물과 연결한다. 세부 검사·�
 | 레퍼런스 검색·앱 비교·상세 조사 | [samkill-uibowl-research](../samkill-uibowl-research/SKILL.md) | 실제 이미지와 출처를 확인한다. 검색만 요청하면 결과 전달에서 끝낸다. |
 | 설계·구현용 원본 확보, 요소 분석·재현 실험 | [samkill-reference-decompose](../samkill-reference-decompose/SKILL.md) | 각색·구현 전에 요소·관계·조립 계약을 만든다. 유효한 기존 분석은 재사용한다. |
 | 쇼핑몰 상세페이지 이미지·긴 세로형 상품 소개 제작 | 설치 스킬 목록의 `pdp-design` | 목록에 제공된 실제 SKILL.md 경로를 읽고 고객 질문·근거를 기준으로 레퍼런스 분해, HEX 설계, HTML 제작, 이미지 출력·검수를 연결한다. 이 저장소의 형제 스킬로 가정하지 않는다. 크롤러는 별도 프로그램으로 유지한다. |
-| UI 설계·구현·리디자인·토큰 수정 | [samkill-reference-to-ui](../samkill-reference-to-ui/SKILL.md) | 조사·분해 결과를 확인한 뒤 사용자 과제와 레퍼런스 장점을 연결해 요청한 화면을 만든다. 이후 최종 리뷰로 이어간다. |
+| UI·와이어프레임 설계·구현·리디자인·토큰 수정 | [samkill-reference-to-ui](../samkill-reference-to-ui/SKILL.md) | 조사·분해 결과를 확인한 뒤 사용자 과제와 레퍼런스 장점을 연결해 요청한 화면을 만든다. 이후 최종 리뷰로 이어간다. |
 | 대상 DESIGN.md 작성·갱신, 구현 전 문서 누락 | [samkill-design-md](../samkill-design-md/SKILL.md) | 실제 제품 자료로 기준을 정리한다. 읽기 전용이면 누락·변경안만 보고한다. |
 | 한국어 UI 문구 작성·교정 | [samkill-ux-copy](../samkill-ux-copy/SKILL.md) | 행동·조건·비용·선택권을 보존한다. 문구만 요청하면 화면 재설계를 추가하지 않는다. |
 | 가입·첫 사용·동의·실패 복구 흐름 | [samkill-onboarding-flow](../samkill-onboarding-flow/SKILL.md) | 상태·전이·뒤로 가기·재진입을 연결한다. 화면 구현 여부는 사용자 범위를 따른다. |
