@@ -14,6 +14,8 @@
 
 [samkill-ui](skills/samkill-ui/SKILL.md)는 개별 스킬 선택을 대신하는 통합 진입점이다. 요청별로 필요한 스킬을 읽고 실행하며 검색·문구·명세·읽기 전용 범위를 보존한다. 아래 세부 기준과 각 스킬을 복제하거나 대체하지 않는다.
 
+samkill-ui의 새 UI 작업은 기존 자료가 충분해도 [필수 UIbowl MCP 확인](skills/samkill-uibowl-research/references/required-mcp.md)부터 수행한다. 문구·국소 수정·리뷰도 관련 실제 조회와 활용 근거를 남긴다. 같은 작업의 조회 재사용, 명시적인 검색 금지와 도구 접근 실패는 구별하며 검색 횟수로 디자인 품질을 승인하지 않는다.
+
 통합 진입에서 해당하는 모든 분기의 실제 SKILL.md와 필수 참고 기준을 읽고 적용한다. 설계·구현·핵심 화면 확장·최종 전달 시점의 산출물과 검증 근거로 누락을 확인하며, 스킬 이름 나열이나 파일 읽기만으로 적용 완료를 판단하지 않는다.
 
 레퍼런스 기반 UI 작업은 `samkill-uibowl-research → samkill-reference-decompose → samkill-reference-to-ui → samkill-reference-review` 순서다. 조사 결과를 확인한 뒤 [samkill-reference-decompose](skills/samkill-reference-decompose/SKILL.md)로 관찰을 요소·관계·조립 언어로 번역하고, 그다음 제품에 적용한다. 기존 자료는 각 단계에서 확인해 재사용하며 구현을 먼저 시작하지 않는다. 프롬프트 재현 실험의 사례별 값과 사용자 교정은 [별도 실험 기준](design/reference-language/DESIGN.md)에 둔다.

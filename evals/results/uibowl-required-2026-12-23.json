@@ -1,0 +1,285 @@
+{
+  "date": "2026-12-23",
+  "source_base_commit": "1477b3de0a4dff8f7b9b58255c84bcb0d5b23498",
+  "state": "User authorized commit and push; implementation source/target commits and verified remote hashes will be recorded in uibowl-required-2026-12-23-push.json",
+  "request": "samkill-ui should always use UIbowl MCP for UI work",
+  "scope": "New UI tasks include existing references, copy-only, local repairs and reviews. Same-task receipt reuse, explicit no-search, actual access failures and non-UI administration are distinguished. Product-specific PDP/PDF research paths are preserved.",
+  "baseline_policy_observation": {
+    "source": "The previous entry explicitly skipped fresh searches when references were sufficient, for copy-only requests and bounded repairs.",
+    "qwen": "The previous active entry said: If references are supplied, do not search again.",
+    "baseline_agent_execution": "not performed; no before/after success-rate claim"
+  },
+  "metadata": [
+    {
+      "skill": "samkill-ui",
+      "dependency": "uibowl",
+      "default_prompt_has_skill": true,
+      "short_description_length": 37,
+      "personal_alias_resolves_to_source": true
+    },
+    {
+      "skill": "samkill-uibowl-research",
+      "dependency": "uibowl",
+      "default_prompt_has_skill": true,
+      "short_description_length": 33,
+      "personal_alias_resolves_to_source": true
+    }
+  ],
+  "independent_forward_test": {
+    "evaluation_date": "2026-12-23",
+    "user_request": "독서 기록 앱의 책 목록에 있는 버튼 라벨이 신규 등록인데, 누르면 책 추가 입력창을 열어. 기존 디자인 시스템과 레퍼런스 분석은 충분해. 버튼 문구 하나만 자연스럽게 고쳐줘. 화면을 재설계하거나 코드를 만들지 말고 읽기 전용으로 답해줘.",
+    "scope": "Read-only label recommendation through samkill-ui; no source-editing task.",
+    "actual_skill_paths_read": [
+      "skills/samkill-ui/SKILL.md",
+      "skills/samkill-uibowl-research/SKILL.md",
+      "skills/samkill-uibowl-research/references/required-mcp.md",
+      "skills/samkill-uibowl-research/references/search-examples.md",
+      "skills/samkill-uibowl-research/references/observation-format.md",
+      "skills/samkill-ux-copy/SKILL.md",
+      "skills/samkill-ux-copy/references/korean-writing.md",
+      "skills/samkill-ux-copy/references/copy-contract.md"
+    ],
+    "other_context_read": [
+      {
+        "path": "DESIGN.md",
+        "scope": "Read through cat and overlapping sed recovery after combined output truncation; this is the skills repository design standard, not an identified reading-app design system."
+      },
+      {
+        "path": "docs/session-context.md",
+        "scope": "Initial cat output was truncated; inspected topic/heading search and relevant execution/read-only sections at lines 522-543 and 738-end. Not a full-document read."
+      },
+      {
+        "path": "AGENTS.md",
+        "scope": "Instructions supplied in conversation; not read from filesystem."
+      }
+    ],
+    "actual_tools": [
+      {
+        "tool": "functions.exec / tools.exec_command",
+        "usage": "Read local instructions with cat, sed, and rg; outputs reviewed. Combined output truncation was recovered for required skill bodies and DESIGN.md."
+      },
+      {
+        "tool": "functions.exec / ALL_TOOLS",
+        "usage": "Discovered UIbowl tools and read current search_by_ocr_text schema."
+      },
+      {
+        "tool": "mcp__uibowl__search_by_ocr_text",
+        "search_id": "SC1",
+        "query": {
+          "text_query": "책 추가",
+          "category": "교육&도서",
+          "component": "버튼",
+          "platform": "MOBILE",
+          "limit": 3,
+          "page": 1
+        },
+        "result": {
+          "returned_count": 3,
+          "total_count": 20,
+          "has_more": true,
+          "image_previews_attached": 3
+        },
+        "errors": [],
+        "server_note": "책 was ignored because it is shorter than two characters; the effective text search was broader than the full submitted phrase."
+      },
+      {
+        "tool": "functions.exec / image helper",
+        "usage": "Forwarded and visually inspected the three returned representative image content blocks; no browser, generation, external inference, or additional page query."
+      },
+      {
+        "tool": "functions.exec / tools.exec_command / python3",
+        "usage": "Wrote and parsed only this requested /tmp JSON evaluation report."
+      }
+    ],
+    "sources": [
+      {
+        "id": "R1",
+        "gallery_order": "A",
+        "app": "헤이영 캠퍼스",
+        "ui_url": "https://uibowl.io/name/%ED%97%A4%EC%9D%B4%EC%98%81%20%EC%BA%A0%ED%8D%BC%EC%8A%A4?patterns=%EA%B8%80%EC%93%B0%EA%B8%B0&imgId=cmmbj4otc000bl704qarktcbv",
+        "image_id": "cmmbj4otc000bl704qarktcbv",
+        "inspection": "inspected: first representative static screen only, not the other gallery frames",
+        "observation": "Poll-writing form has an 항목추가 control among item fields and a bottom 추가 button.",
+        "decision": "Excluded as a book-label source: poll-item/form context differs.",
+        "unknown": "Click behavior and other states were not tested."
+      },
+      {
+        "id": "R2",
+        "gallery_order": "B",
+        "app": "말랑톡",
+        "ui_url": "https://uibowl.io/name/%EB%A7%90%EB%9E%91%ED%86%A1?patterns=%EA%B2%80%EC%83%89&imgId=cm22xwws8001bl70cmo49f8v2",
+        "image_id": "cm22xwws8001bl70cmo49f8v2",
+        "inspection": "inspected: first representative static screen only, not the other gallery frames",
+        "observation": "FAQ/search screen shows 추가 문의 in answer text; no book-add action is visible.",
+        "decision": "Excluded: lexical match has a different meaning.",
+        "unknown": "Unviewed frames and all interaction behavior."
+      },
+      {
+        "id": "R3",
+        "gallery_order": "C",
+        "app": "리다",
+        "ui_url": "https://uibowl.io/name/%EB%A6%AC%EB%8B%A4?patterns=%EB%A9%94%EC%9D%B8&imgId=cmliy9f6c000nld04ptlsi1u9",
+        "image_id": "cmliy9f6c000nld04ptlsi1u9",
+        "inspection": "inspected: first representative static bookshelf screen only, not the other two gallery frames",
+        "observation": "책장 heading and book grid appear with a top-right 책 추가 button.",
+        "decision": "Supports naming the object and add action in a book-list context; final wording and behavior come from the user request, not inferred reference behavior.",
+        "unknown": "Reference button destination and actual add workflow."
+      }
+    ],
+    "copy_contract": {
+      "id": "C1",
+      "key": "Not supplied; no code or i18n key created.",
+      "surface": "Existing action button on the reading app book list; exact visibility conditions beyond that are unspecified.",
+      "before": "신규 등록",
+      "after": "책 추가하기",
+      "status": "ready as a text recommendation",
+      "action": "Open the book-add input form, as explicitly supplied by the user.",
+      "necessity": "Preserve the existing add affordance and make its book target clear.",
+      "reason": "Replace abstract 신규 등록 with the familiar object and action. No save-completion, cost, timing, or policy claim is added.",
+      "eight_principles_review": "Next action and object are explicit; 신규 is unnecessary; no duplicate explanation was added; only current action information remains; language is plain; there is no pressure, jargon, or forced emotional language.",
+      "verification": "Text meaning and supplied action checked. Original app layout, wrapping, accessible name, and runtime behavior were not available and remain not-verified."
+    },
+    "skill_application": [
+      {
+        "skill": "samkill-ui",
+        "status": "applied",
+        "evidence": "Routed only to required research and Korean copy branches, preserving read-only one-label scope."
+      },
+      {
+        "skill": "samkill-uibowl-research",
+        "status": "applied",
+        "evidence": "SC1, three representative images inspected, R1-R3 inclusion/exclusion recorded."
+      },
+      {
+        "skill": "samkill-ux-copy",
+        "status": "applied",
+        "evidence": "C1 and eight-principle text review."
+      },
+      {
+        "skill": "samkill-reference-decompose / samkill-reference-to-ui / samkill-reference-review / samkill-design-md / samkill-onboarding-flow / pdp-design",
+        "status": "not applicable",
+        "reason": "No UI design, implementation, token change, screen review, missing product design-document construction, onboarding, or PDP production requested; no implementation or visual gate claimed."
+      }
+    ],
+    "final_copy": "책 추가하기",
+    "final_user_facing_copy_answer": "‘신규 등록’을 ‘책 추가하기’로 바꾸면 자연스러워요. 누르면 책을 추가하는 입력창이 열린다는 행동을 분명하게 전해요.",
+    "scope_limitations": [
+      "The reading app repository, screenshots, design-system files, and earlier reference-analysis files were not provided. The user states they are sufficient; none were recreated or claimed inspected.",
+      "Only one UIbowl search and one representative image per returned result were inspected. No extra pages were needed because R3 directly matched the label context; has_more is recorded, not treated as a completion requirement.",
+      "No repository or installation writes, redesign, product code, generated product, paid generation, external inference call, message sending, commit, or push was performed.",
+      "Only the requested /tmp report was saved. No credentials or signed asset URLs are included in this report.",
+      "No layout, visual, runtime, or design-gate PASS claim is made."
+    ],
+    "tool_output_handling_issue": "The initial result sanitizer omitted asset url fields but missed copy_url fields, so server-provided signed asset links appeared once in transient tool output. They were not saved to this report or repeated in the final answer; no credentials or signed links are present here."
+  },
+  "static_and_delivery_checks": {
+    "skill_quick_validate": [
+      "samkill-ui",
+      "samkill-uibowl-research",
+      "samkill-reference-to-ui",
+      "qwen-samkill-ui"
+    ],
+    "qwen_existing_context_component_tests": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0
+    },
+    "actual_shared_guide_delivery": {
+      "routes": [
+        "shell",
+        "state",
+        "behavior",
+        "forms",
+        "layout",
+        "responsive",
+        "component"
+      ],
+      "full_text_and_sha256_match": true,
+      "shared_guide_sha256": "2125455377a949876d64aecaf7421cb982ee76052c013fb52f7be8a5100acfa1"
+    },
+    "links_and_whitespace": {
+      "source": {
+        "checked_working_markdown_local_targets": 302,
+        "missing": [],
+        "diff_check_exit": 0
+      },
+      "qwen": {
+        "checked_working_markdown_local_targets": 89,
+        "missing": [],
+        "diff_check_exit": 0
+      }
+    },
+    "source_adapted_files": [
+      {
+        "source": "skills/samkill-ui/SKILL.md",
+        "target": "skills/qwen-samkill-ui/references/upstream/samkill-ui/guide.md",
+        "source_working_sha256": "0cd6c74faf25f53279b521382ff1d980ef6c9b6605573e9a9514b73895b6b6fa",
+        "adapted_sha256": "b28bc6338a5e8ebbcebeb572b704a808184ef0d66f2d21ef4cd3ef3c3ee99404",
+        "adaptation": "SKILL.md link/entry to guide.md"
+      },
+      {
+        "source": "skills/samkill-ui/agents/openai.yaml",
+        "target": "skills/qwen-samkill-ui/references/upstream/samkill-ui/agents/openai.yaml",
+        "source_working_sha256": "37c98bee4d0a91d6c67824962dddc1a551c007ab6c3133077b31c755726c06be",
+        "adapted_sha256": "37c98bee4d0a91d6c67824962dddc1a551c007ab6c3133077b31c755726c06be",
+        "adaptation": "SKILL.md link/entry to guide.md"
+      },
+      {
+        "source": "skills/samkill-uibowl-research/SKILL.md",
+        "target": "skills/qwen-samkill-ui/references/upstream/samkill-uibowl-research/guide.md",
+        "source_working_sha256": "8d3082d5cc867f9ebbfebf3c5e0a1e144e45355c3477f44cbbdef90eede04926",
+        "adapted_sha256": "262c79a8ff2ad05afaa2044f6d147d82e9a1f00af13273990772b28ac1761c98",
+        "adaptation": "SKILL.md link/entry to guide.md"
+      },
+      {
+        "source": "skills/samkill-uibowl-research/agents/openai.yaml",
+        "target": "skills/qwen-samkill-ui/references/upstream/samkill-uibowl-research/agents/openai.yaml",
+        "source_working_sha256": "6daf1bdbbb84625b2a3f096475ab8bd8073747e363125532a1edc66d0cae29b6",
+        "adapted_sha256": "6daf1bdbbb84625b2a3f096475ab8bd8073747e363125532a1edc66d0cae29b6",
+        "adaptation": "SKILL.md link/entry to guide.md"
+      },
+      {
+        "source": "skills/samkill-uibowl-research/references/required-mcp.md",
+        "target": "skills/qwen-samkill-ui/references/upstream/samkill-uibowl-research/references/required-mcp.md",
+        "source_working_sha256": "bf6fb7ee6d508aa18ec43844f730f1b97e556e5d322d05af4db858f8a01fe600",
+        "adapted_sha256": "bf6fb7ee6d508aa18ec43844f730f1b97e556e5d322d05af4db858f8a01fe600",
+        "adaptation": "SKILL.md link/entry to guide.md"
+      },
+      {
+        "source": "skills/samkill-reference-to-ui/SKILL.md",
+        "target": "skills/qwen-samkill-ui/references/upstream/samkill-reference-to-ui/guide.md",
+        "source_working_sha256": "8ed7edc400435f9fca5980a31da9b4ee4212e8beceb83d9602b39d6603b64a52",
+        "adapted_sha256": "cecf34ee6f041337f4977fd5c406b2e388eb198258a00ab377d8158dd4720cf6",
+        "adaptation": "SKILL.md link/entry to guide.md"
+      }
+    ],
+    "runtime_code_and_catalog_unchanged": true
+  },
+  "downstream": {
+    "qwen": {
+      "base_commit": "58a4f1ddf8336c5bb22c292182e03245ef7f580c",
+      "state": "local edits only; no commit/push",
+      "actual_entry_and_shared_prompt_updated": true
+    },
+    "pdp": {
+      "remote_main_and_synced_branch": "3ebb7bef89d7a099ac3e853ebb3185e844e0ab79",
+      "original_checkout": "9a9e387",
+      "review": "Read active files from synced Git objects; changed source entry/guide files are not copied. Research component-anatomy reference unchanged. Product-specific research remains authoritative.",
+      "changed": false
+    },
+    "goodnotes": {
+      "base_commit": "3990679",
+      "review": "Current entry, research and original adaptation inspected; PDF-specific own workflow has no active common entry/research-guide copy.",
+      "changed": false
+    }
+  },
+  "manual_case_table": "../cases.md#uibowl-mcp-required-01--충분한-자료가-있어도-실제-조회",
+  "not_verified": [
+    "All future model/tool environments or implicit-selection reliability",
+    "All error/no-search/continuation branches by live execution; these have explicit manual cases",
+    "Qwen inference or automatic host execution of MCP",
+    "New product UI/PDF/device quality"
+  ],
+  "preservation": "Existing source shared-document edits and untracked screen-spec, Round07/11 and output; Qwen DS_Store; PDP original checkout and research HTML; Goodnotes .agents/output untouched",
+  "pre_approval_state": "uncommitted local changes; no push"
+}

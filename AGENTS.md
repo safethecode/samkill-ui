@@ -31,7 +31,7 @@
 
 UI 작업에서는 [요소 구성 기준](skills/samkill-reference-to-ui/references/ui-composition.md)을 기본 적용한다. 요청 없는 로고/슬로건을 만들지 않고 읽는 글자는 기본14 CSS px 이상으로 유지하고, 공간이 좁은 짧은 보조정보만 요소 구성 기준의 검증·범위기록을 거쳐 최소12px 예외를 허용한다. CTA와 필터를 구별하고 텍스트 전용 행동을 최소화한다. 아이콘이 있는 CTA의 순서는 실제 동작·읽기 순서·제품 관례·명시 요구로 정한다. 동작 식별 아이콘과 진행 방향 아이콘의 역할을 구별하며 한쪽 배치를 모든 CTA에 강제하지 않는다. 불필요한 힌트·장식 구분선·스크롤을 없앤다. 아이콘은 React에서 `lucide-react`, 비 React에서 공식 Lucide SVG/해당 환경 패키지를 기본으로 사용하고 임의 제작하지 않는다. 명시된 기존 시스템/브랜드로 다른 세트를 사용할 때는 근거를 남긴다. 라이브러리 출처와 별개로 실제 동작에 맞는 아이콘인지 확인하고, 예시 입력과 전송 등 다른 행동을 같은 아이콘으로 혼동시키지 않는다. 적절한 의미가 없거나 이미 조작이 명확하면 아이콘을 생략한다. 목록과 채팅이 공간을 경쟁하면 탭/뷰 분리를 검토한다. 판단 근거를 사후에 만들어 이전 실패를 정당화하지 않는다.
 
-필요한 스킬만 읽는다. 이미 충분한 자료가 있으면 재검색하지 않는다. 명세만 요청되면 `spec-only`로 전달하고 구현·시각·행동 게이트 통과를 주장하지 않는다.
+필요한 스킬만 읽는다. `samkill-ui`로 시작하는 새 UI 작업에서는 자료가 충분해도 [필수 UIbowl MCP 확인](skills/samkill-uibowl-research/references/required-mcp.md)을 수행한다. 관련 실제 조회·결과·이미지 확인·활용 또는 실패 사유를 남기며 문구·국소 수정·리뷰도 생략 근거가 아니다. 같은 작업에서 이미 수행한 조회와 충분한 분석은 재사용한다. 그 밖의 작업에서 충분한 자료가 있으면 불필요하게 재검색하지 않는다. 명세만 요청되면 `spec-only`로 전달하고 구현·시각·행동 게이트 통과를 주장하지 않는다.
 
 글자·폰트·잘림은 [타이포그래피](skills/samkill-reference-to-ui/references/typography.md), 폼·비동기 행동은 [내용 경계와 연속 상태](skills/samkill-reference-review/references/state-stress.md)를 관련 작업에서 적용한다. 변경 리뷰는 [변경 전후와 공통 원인](skills/samkill-reference-review/references/change-review.md)을 추적한다. 외부 AI 스타일 탐지 결과는 [판독 기준](skills/samkill-reference-review/references/deslop-triage.md)에 따라 실제 근거로 확인하며 탐지 건수나 기존 결함 분류로 제품 게이트를 대신하지 않는다.
 

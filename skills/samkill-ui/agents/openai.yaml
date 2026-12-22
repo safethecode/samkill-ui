@@ -1,4 +1,9 @@
 interface:
   display_name: "Samkill UI"
-  short_description: "UI 작업에 필요한 레퍼런스·구현·문구·검수 스킬을 연결해요"
-  default_prompt: "$samkill-ui 레퍼런스 기반 UI 작업은 samkill-uibowl-research → samkill-reference-decompose → samkill-reference-to-ui → samkill-reference-review 순서로 진행해줘. 기존 자료는 각 단계에서 확인해 재사용하고, 해당 단계의 스킬 본문과 필수 기준을 읽어 요청한 결과까지 완성해줘."
+  short_description: "항상 UIbowl MCP로 확인하고 UI 설계·구현·검수를 이어가요"
+  default_prompt: "$samkill-ui 새 UI 작업은 제공된 레퍼런스가 있어도 UIbowl MCP를 실제 호출하고 결과를 확인한 뒤 시작해줘. samkill-uibowl-research → samkill-reference-decompose → samkill-reference-to-ui → samkill-reference-review 순서와 필요한 문구·온보딩 기준을 적용하고, 호출 근거와 활용 또는 접근 실패를 남겨 요청한 결과까지 완성해줘."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "uibowl"
+      description: "새 UI 작업에서 화면·컴포넌트·문구·앱 레퍼런스를 실제 조회하는 UIbowl MCP"

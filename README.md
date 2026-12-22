@@ -22,7 +22,7 @@
 
 통합 호출에서는 해당하는 모든 스킬의 본문과 필수 참고 기준을 단계별로 읽고, 실제 적용·검증 근거를 확인해요. 원본 분해·구현 계약·핵심 화면 비교·최종 게이트 중 필요한 단계를 빠뜨렸다면 완료로 보고하지 않아요. 기존 분석을 재사용할 때도 적용 기준을 확인해요.
 
-레퍼런스 기반 UI 작업은 `samkill-uibowl-research → samkill-reference-decompose → samkill-reference-to-ui → samkill-reference-review` 순서로 진행해요. 충분한 자료는 각 단계에서 적합성을 확인해 재사용해요. 문구·온보딩 스킬은 해당 과제가 있을 때만 사용해요. 작업에 필요한 스킬만 읽어요. 루트 `DESIGN.md`가 있으면 먼저 반영하고, 없으면 `samkill-design-md`가 분석해 작성해요.
+레퍼런스 기반 UI 작업은 `samkill-uibowl-research → samkill-reference-decompose → samkill-reference-to-ui → samkill-reference-review` 순서로 진행해요. `samkill-ui`의 새 UI 작업은 제공된 레퍼런스가 있어도 UIbowl MCP를 실제 호출해 비교하고 활용 근거를 남겨요. 문구만·국소 수정·리뷰도 포함하며 같은 작업의 조회와 충분한 분석은 재사용해요. [필수 MCP 확인과 접근 실패 처리](skills/samkill-uibowl-research/references/required-mcp.md)를 따라요. 문구·온보딩 스킬은 해당 과제가 있을 때만 사용해요. 작업에 필요한 스킬만 읽어요. 루트 `DESIGN.md`가 있으면 먼저 반영하고, 없으면 `samkill-design-md`가 분석해 작성해요.
 
 공통 기준을 바꾸면 PDP·Qwen·Goodnotes 프로젝트의 관련 호출·복사본·적용 원칙도 함께 확인해요. 대상과 반영 범위는 [종속 프로젝트 동기화](docs/downstream-sync.md)에서 관리해요.
 
