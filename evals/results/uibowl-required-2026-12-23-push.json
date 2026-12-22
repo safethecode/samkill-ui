@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-23",
+  "authorization": "User explicitly requested commit and push for the UIbowl-required change",
+  "phase": "Implementation remote heads verified before this follow-up receipt commit",
+  "repositories": {
+    "source": {
+      "implementation_commit": "d4294d2739fda0afbf2f17496e66ed1f047e2821",
+      "remote_main_verified": true,
+      "files": 13
+    },
+    "qwen": {
+      "implementation_commit": "89c243a52018ca72143ca5234ce3d2751e9171f8",
+      "remote_main_verified": true,
+      "files": 14
+    }
+  },
+  "source_pin_in_qwen": "d4294d2739fda0afbf2f17496e66ed1f047e2821",
+  "source_adapted_hashes_verified": 6,
+  "committed_scope_checks": {
+    "source_local_markdown_targets": 290,
+    "qwen_local_markdown_targets": 89,
+    "missing": 0,
+    "staged_json_and_diff_check": "PASS"
+  },
+  "prior_behavior_validation": "uibowl-required-2026-12-23.json; source skills, Qwen context/component8 tests,7 actual shared-guide contexts and one observed read-only MCP lookup with3 inspected images. No new inference or product quality claim.",
+  "push_failure_and_resolution": {
+    "initial_source_push": "GitHub GH007 rejected publishing a private author email; no branch update",
+    "resolution": "Changed only these two unpublished commits to the authenticated account GitHub no-reply email using per-command config; updated Qwen source pin and reverified Git-object hashes before successful pushes",
+    "global_or_repository_email_setting_changed": false,
+    "force_push": false
+  },
+  "preserved": {
+    "source_existing_unstaged_lines": {
+      "DESIGN.md": 7,
+      "README.md": 3,
+      "docs/session-context.md": 41,
+      "evals/cases.md": 18
+    },
+    "source_untracked": "Round07/11, screen-spec/result and output excluded",
+    "qwen_untracked": "Existing DS_Store files excluded",
+    "pdp_goodnotes": "No affected source entry/guide copies; inspected and retained product-specific paths, no unrelated commits or pushes"
+  },
+  "receipt_commit": "This record and the final context/downstream outcome are committed separately after successful implementation pushes; its own final remote hash is verified after push."
+}
